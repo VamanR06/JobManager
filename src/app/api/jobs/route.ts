@@ -3,9 +3,14 @@ import { createJob, createEvent, listJobs, updateJob, upsertPosting } from "@/li
 import { parsePostingUrl } from "@/lib/parser";
 import { findDuplicates } from "@/lib/duplicates";
 import { STATUSES } from "@/lib/types";
+import { chatsByJob } from "@/lib/chats";
 
 export async function GET() {
-  return NextResponse.json(listJobs());
+  // Each job's linked chat threads come along, so NotchMan can offer to open them.
+  const chats = chatsByJob();
+  return NextResponse.json(
+    listJobs().map((job) => ({ ...job, chats: (chats.get(job.id) ?? []).map(({ id, url, title }) => ({ id, url, title })) }))
+  );
 }
 
 export async function POST(req: NextRequest) {

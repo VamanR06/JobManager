@@ -13,6 +13,8 @@ import EventCard from "@/components/EventCard";
 import SubmissionBanner from "@/components/SubmissionBanner";
 import { serverHarness } from "@/lib/apply/harness";
 import TakeOverPanel from "@/components/TakeOverPanel";
+import ChatLinks from "@/components/ChatLinks";
+import { listChats } from "@/lib/chats";
 import { getDb } from "@/lib/db";
 import type { WorkflowState } from "@/lib/workflow-types";
 
@@ -48,6 +50,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         <SubmissionBanner jobId={id} state={workflow.workflow_state} detail={workflow.workflow_detail} tabOpen={tabOpen} />
       )}
       {tabOpen && <TakeOverPanel jobId={id} />}
+      <ChatLinks jobId={id} initial={listChats(id)} />
       <PostingSection jobId={id} posting={posting} hasUrl={!!job.url} />
       {generatedResume && <ResumePreview document={generatedResume} />}
 

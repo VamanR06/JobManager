@@ -520,6 +520,22 @@ const MIGRATIONS: { version: number; name: string; foreignKeysOff?: boolean; up:
         );
       `);
     },
+  },  {
+    version: 11,
+    name: "chat threads linked to a job (a ChatGPT chat about its fit or tailoring), to open again from the job",
+    up(db) {
+      db.exec(`
+        CREATE TABLE IF NOT EXISTS job_chats (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          job_id INTEGER NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
+          url TEXT NOT NULL,
+          title TEXT NOT NULL DEFAULT '',
+          created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+          UNIQUE (job_id, url)
+        );
+        CREATE INDEX IF NOT EXISTS idx_job_chats_job ON job_chats(job_id);
+      `);
+    },
   },
 ];
 
