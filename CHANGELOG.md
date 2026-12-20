@@ -6,6 +6,7 @@ the page footer and the MCP server's info. `#N` is the pull request.
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| v0.33.0 | 2026-12-20 | #33 Chats on a job: ChatGPT (or Claude) threads about a job show on its page, one click to open; paste one in with "+ Link a chat", and NotchMan links the chats it starts from a job |
 | v0.32.1 | 2026-11-11 | #32 PDF resumes are readable on Node older than 22 (pdf.js failed to load with "Iterator is not defined", so Work Experience fell back to every Profile job); the fallback note now says why a resume couldn't be read |
 | v0.32.0 | 2026-11-02 | #31 Work Experience sections get only the Profile jobs the job's resume mentions, in the resume's order |
 | v0.31.0 | 2026-11-02 | #30 Work experience on the Profile fills Work Experience 1, 2, … sections (Workday's My Experience), adding entries first |
